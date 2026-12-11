@@ -187,8 +187,8 @@ Ferret checks this repo for new versions and tells you when one is out. New vers
 | | |
 |---|---|
 | Android | 8.0 or newer |
-| CPU | arm64 (almost every phone since 2017) |
-| Root | Magisk, KernelSU or APatch |
+| CPU | arm64 |
+| Root | any root manager |
 
 ## Use
 
