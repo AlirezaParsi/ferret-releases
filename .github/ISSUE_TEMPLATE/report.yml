@@ -1,0 +1,22 @@
+name: Limit or bug report
+description: Something Ferret cannot do or does wrong
+body:
+  - type: textarea
+    id: report
+    attributes:
+      label: Report
+      description: Paste the file from /sdcard/Ferret/reports/ here, or write what happened, the device, Android, Ferret and game versions.
+    validations:
+      required: true
+  - type: textarea
+    id: more
+    attributes:
+      label: Anything else
+      description: Steps to see it, screenshots.
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: Scope
+      options:
+        - label: The game is offline single player, or an app I own or may analyze
+          required: true
