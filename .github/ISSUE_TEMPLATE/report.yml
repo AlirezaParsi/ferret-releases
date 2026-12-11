@@ -5,7 +5,7 @@ body:
     id: report
     attributes:
       label: Report
-      description: Paste the file from /sdcard/Ferret/reports/ here, or write what happened, the device, Android, Ferret and game versions.
+      description: Paste the file from /sdcard/Ferret/reports/ here, or write what happened, the device, Android, Ferret and app versions.
     validations:
       required: true
   - type: textarea
@@ -18,5 +18,5 @@ body:
     attributes:
       label: Scope
       options:
-        - label: The game is offline single player, or an app I own or may analyze
+        - label: The app is mine or I am authorized to analyze it, or it is offline single-user software
           required: true
