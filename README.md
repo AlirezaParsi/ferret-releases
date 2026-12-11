@@ -1,3 +1,5 @@
+<p align="center"><img src="art/logo.png" width="128" alt="Ferret"></p>
+
 # Ferret
 
 A professional memory analysis tool for rooted Android: scanner, editor, disassembler and runtime inspector, in the
