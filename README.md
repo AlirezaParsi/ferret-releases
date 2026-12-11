@@ -82,6 +82,8 @@ multiplayer or competitive apps: changes there affect other people.
 
 APKs are in [Releases](../../releases). Ferret needs root.
 
+News and new versions on Telegram: [t.me/FerretApp](https://t.me/FerretApp)
+
 ## Reporting a problem
 
 When Ferret's AI hits something Ferret cannot do (a runtime version it does not read, a command that fails on an
