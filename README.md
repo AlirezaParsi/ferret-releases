@@ -16,7 +16,9 @@
 </p>
 
 <p align="center">
+  <a href="https://ferret.copg.my"><b>Website</b></a> &nbsp;·&nbsp;
   <a href="../../releases/latest"><b>Download</b></a> &nbsp;·&nbsp;
+  <a href="https://ferret.copg.my/community"><b>Community</b></a> &nbsp;·&nbsp;
   <a href="https://t.me/FerretApp"><b>Telegram</b></a> &nbsp;·&nbsp;
   <a href="../../issues/new/choose"><b>Report a problem</b></a>
 </p>
