@@ -3,8 +3,8 @@
 <h1 align="center">Ferret</h1>
 
 <p align="center">
-  <b>Memory analysis for rooted Android.</b><br>
-  Scanner, editor, disassembler and runtime inspector, in the spirit of GameGuardian, built for speed.
+  <b>See inside running Android apps, and change them.</b><br>
+  Memory, code, class names, speed, save files, scripts and an assistant, all in one floating bubble. For rooted Android.
 </p>
 
 <p align="center">
@@ -25,56 +25,74 @@
 
 ---
 
-Ferret works on the target from its own process (`process_vm_readv` / `writev`, `/proc/<pid>/mem`). Nothing is
-injected into the target: no library, no agent, no hook. For reverse engineering, debugging and modding your own apps
-and games.
+Ferret began as a memory scanner. It still is one, and a fast one, but finding a number is only the first step now. It
+tells you which class and field the number belongs to, shows the code that works with it, changes that code, runs the app
+faster or slower, edits its save files and runs your scripts. If you know GameGuardian you will find your way around.
 
-## Highlights
+It is made for reverse engineering, debugging and modding your own apps and games. The current release does all of this from
+its own process (`process_vm_readv` / `writev`, `/proc/<pid>/mem`). Nothing is injected into the app: no library, no agent, no
+hook.
+
+## What it does
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-**Fast search, huge result sets**<br>
-Exact, range, group, unknown value, XOR, text and byte patterns. Huge result sets stay quick, and `≈3600` finds
-the number behind a rounded `3.6k` label.
+**Find it**<br>
+Exact, range, group, unknown value, XOR, text and byte patterns. `≈3600` finds the number behind a rounded `3.6k` label, and
+huge result sets stay quick.
 
 </td>
 <td width="50%" valign="top">
 
-**Names instead of addresses**<br>
-Reads Unity IL2CPP, Java and Kotlin, Unreal Engine 5, Godot 4 and Mono by name: classes, fields and live objects,
-not just raw numbers.
+**Know what it is**<br>
+Reads Unity IL2CPP, Java and Kotlin, Unreal Engine 5, Godot 4 and Mono by name. You see the class and the field, not only
+an address.
 
 </td>
 </tr>
 <tr>
 <td valign="top">
 
-**Code, not only values**<br>
-ARM64, ARM and Thumb disassembler and assembler, "always return N" in one tap, and saved patches that come back
-after a restart.
+**Change the code**<br>
+Disassembler and assembler for ARM64, ARM and Thumb. Make a function always return a number in one tap, and keep the patch
+for the next start.
 
 </td>
 <td valign="top">
 
-**Speed without touching the code**<br>
-Faster or slower apps on Unity, Unreal, Godot 4 and MonoGame, with speed keys right on the floating bubble.
+**Change the speed**<br>
+Unity, Unreal, Godot 4 and MonoGame run faster or slower, with speed keys on the floating bubble.
 
 </td>
 </tr>
 <tr>
 <td valign="top">
 
-**Runs GameGuardian scripts**<br>
-The whole `gg.*` Lua API of GG 101.1, so most existing scripts work unchanged. Record your steps into a new script.
+**Edit save files**<br>
+Open what an app has saved (shared_prefs, Unity PlayerPrefs), change a value and start the app with it.
 
 </td>
 <td valign="top">
 
-**An assistant that drives it**<br>
-Bring your own key (OpenAI style, Anthropic, Gemini). It searches, edits and writes scripts for you, and every change
-it makes can be undone.
+**Hold and undo**<br>
+Keep a value where you want it. Every change in memory can be taken back, one by one or all together.
+
+</td>
+</tr>
+<tr>
+<td valign="top">
+
+**Run scripts**<br>
+GameGuardian Lua scripts work, most of them unchanged: the whole `gg.*` API of GG 101.1 is there. Or record your own steps
+as a script.
+
+</td>
+<td valign="top">
+
+**Ask the assistant**<br>
+Say what you want in your own words. It works Ferret for you with your own key (OpenAI style, Anthropic, Gemini).
 
 </td>
 </tr>
