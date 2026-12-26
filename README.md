@@ -1,226 +1,242 @@
-<p align="center"><img src="art/logo.png" width="140" alt="Ferret"></p>
+<p align="center"><a href="../../releases/latest"><img src="art/show/hero.png" alt="Ferret. Type a number, get 999,999. A game on a phone with Ferret's panel over it and 999,999 coins"></a></p>
 
 <h1 align="center">Ferret</h1>
 
 <p align="center">
-  <b>See inside running Android apps, and change them.</b><br>
-  Memory, code, class names, speed, save files, scripts and an assistant, all in one floating bubble. For rooted Android.
+  <b>Your game says 1,250 coins. It could say 999,999.</b><br>
+  Memory scanner and code injection for Android. Installs as a Zygisk module.
 </p>
 
 <p align="center">
   <a href="../../releases/latest"><img src="https://img.shields.io/github/v/release/AlirezaParsi/ferret-releases?style=flat-square&color=F0A83A&label=release" alt="Release"></a>
   <a href="../../releases"><img src="https://img.shields.io/github/downloads/AlirezaParsi/ferret-releases/total?style=flat-square&color=12181E&label=downloads" alt="Downloads"></a>
-  <a href="https://t.me/FerretApp"><img src="https://img.shields.io/badge/Telegram-FerretApp-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"></a>
+  <img src="https://img.shields.io/badge/Zygisk-module-F0A83A?style=flat-square" alt="Zygisk module">
+  <img src="https://img.shields.io/badge/KernelSU%20%7C%20APatch%20%7C%20Magisk-supported-12181E?style=flat-square" alt="KernelSU, APatch and Magisk">
   <img src="https://img.shields.io/badge/Android-8.0%2B%20arm64-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 8.0+ arm64">
-  <img src="https://img.shields.io/badge/root-required-555?style=flat-square" alt="Root required">
+  <a href="https://t.me/FerretApp"><img src="https://img.shields.io/badge/Telegram-FerretApp-26A5E4?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"></a>
 </p>
 
 <p align="center">
-  <a href="https://ferret.copg.my"><b>Website</b></a> &nbsp;·&nbsp;
   <a href="../../releases/latest"><b>Download</b></a> &nbsp;·&nbsp;
+  <a href="#install"><b>Install</b></a> &nbsp;·&nbsp;
+  <a href="#for-developers-and-modders"><b>For developers</b></a> &nbsp;·&nbsp;
+  <a href="../../releases"><b>What is new</b></a> &nbsp;·&nbsp;
   <a href="https://ferret.copg.my/community"><b>Community</b></a> &nbsp;·&nbsp;
-  <a href="https://t.me/FerretApp"><b>Telegram</b></a> &nbsp;·&nbsp;
-  <a href="../../issues/new/choose"><b>Report a problem</b></a>
+  <a href="https://t.me/FerretApp"><b>Telegram</b></a>
 </p>
 
 ---
 
-Ferret began as a memory scanner. It still is one, and a fast one, but finding a number is only the first step now. It
-tells you which class and field the number belongs to, shows the code that works with it, changes that code, runs the app
-faster or slower, edits its save files and runs your scripts. If you know GameGuardian you will find your way around.
+You know the moment. The sword costs 5,000, you have 1,250, and the game wants three more evenings of you. Or thirty more ads.
 
-It is made for reverse engineering, debugging and modding your own apps and games. The current release does all of this from
-its own process (`process_vm_readv` / `writev`, `/proc/<pid>/mem`). Nothing is injected into the app: no library, no agent, no
-hook.
+Ferret is a small bubble on top of your game. Tap it, type the number you see, and make it the number you want. Coins, gems, energy, ammo,
+health, levels. Hold it, and it never goes down again.
 
-## What it does
+<br>
+
+<img src="art/show/find.png" alt="Search 1,250, spend a little, search again. One result is left in Ferret's panel">
+
+That is all you have to learn. Search the number, change it in the game, search the new one. What is left is yours.
+
+It does not make you wait either: a search that found 1,353,685 numbers took 0.58 seconds on a phone from 2021. The game writes `3.6k`? Type
+`≈3600`. It shows only a bar? Search for what went up or went down.
+
+<br>
+
+<img src="art/show/ask.png" alt="Or just ask for more coins. The assistant in Ferret sets them to 999,999 and offers to hold the health">
+
+No idea how? Write it the way you would tell a friend. The assistant looks into the game, finds the value, changes it and tells you what it
+did. Did it go too far? Its changes in memory can be taken back. You bring your own key: OpenAI, Anthropic, Gemini, DeepSeek or any other
+service that works like them.
+
+<br>
+
+<img src="art/show/names.png" alt="Type gold and see where the game keeps it. A class with gold, gems and their values">
+
+A plain scanner gives you an address. Ferret gives you the name. Type `gold`, `health` or `damage` and there it is, with its value beside it,
+ready to change. For games made with Unity, Unreal Engine 5, Godot 4 and Mono, and for apps in Java and Kotlin.
+
+<br>
+
+<img src="art/show/speed.png" alt="Skip the wait, play five times as fast. Speed keys on the floating bubble over a game">
+
+An hour of farming is twelve minutes at 5×. Slow down the boss you never beat, or freeze the game while you think. The keys sit on the bubble,
+so you do not even leave the fight.
+
+<br>
+
+<img src="art/show/mods.png" alt="A cheat menu the game never had. A mod with switches for no damage and free camera and a slider for hit strength">
+
+Here Ferret stops changing numbers and starts changing the game. Switch a mod on, open the game from Ferret, and it is in there with buttons of
+its own: no damage, harder hits, a free camera, whatever you or somebody else made for it. You cannot write one? The assistant can.
+Mods are part of [Ferret Pro](#free-and-pro).
+
+<br>
+
+<p align="center"><a href="../../releases/latest"><b>Get Ferret</b></a> &nbsp;·&nbsp; <a href="#install"><b>How to install it</b></a></p>
+
+<br>
+
+## There is more under the bubble
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-**Find it**<br>
-Exact, range, group, unknown value, XOR, text and byte patterns. `≈3600` finds the number behind a rounded `3.6k` label, and
-huge result sets stay quick.
+**Your save files, open**<br>
+Search a word or a number in everything the game has saved, change it, and go back to the old file with one tap.
 
 </td>
 <td width="50%" valign="top">
 
-**Know what it is**<br>
-Reads Unity IL2CPP, Java and Kotlin, Unreal Engine 5, Godot 4 and Mono by name. You see the class and the field, not only
-an address.
+**Your GameGuardian scripts**<br>
+They run in Ferret, most of them unchanged. Or record your own steps and play them again tomorrow.
 
 </td>
 </tr>
 <tr>
 <td valign="top">
 
-**Change the code**<br>
-Disassembler and assembler for ARM64, ARM and Thumb. Make a function always return a number in one tap, and keep the patch
-for the next start.
+**Changes that stay**<br>
+Make a function of the game always say yes. Ferret keeps it, and can do it again by itself the next time you play.
 
 </td>
 <td valign="top">
 
-**Change the speed**<br>
-Unity, Unreal, Godot 4 and MonoGame run faster or slower, with speed keys on the floating bubble.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-**Edit save files**<br>
-Open what an app has saved (shared_prefs, Unity PlayerPrefs), change a value and start the app with it.
-
-</td>
-<td valign="top">
-
-**Hold and undo**<br>
-Keep a value where you want it. Every change in memory can be taken back, one by one or all together.
+**A way back**<br>
+Undo one change in memory or all of them. Try things, you will not have to start over.
 
 </td>
 </tr>
 <tr>
 <td valign="top">
 
-**Run scripts**<br>
-GameGuardian Lua scripts work, most of them unchanged: the whole `gg.*` API of GG 101.1 is there. Or record your own steps
-as a script.
+**Jump ahead**<br>
+Skip 1, 5 or 30 minutes of the game's own clock with one tap, in the games whose speed Ferret can change.
 
 </td>
 <td valign="top">
 
-**Ask the assistant**<br>
-Say what you want in your own words. It works Ferret for you with your own key (OpenAI style, Anthropic, Gemini).
+**A community**<br>
+See what others found in your game, and share what you found.
 
 </td>
 </tr>
 </table>
 
-## Getting started
+## A plain memory scanner, and Ferret
 
-1. Download the APK from [Releases](../../releases/latest) and install it.
-2. Open Ferret, allow root and "display over other apps".
-3. Tap the floating bubble, pick an app and start searching.
+| | Plain scanner | Ferret |
+|---|:---:|:---:|
+| Finds the number you type | yes | yes |
+| Finds it by its name | no | yes |
+| Finds it when you just ask | no | yes |
+| Speed keys on the floating bubble | rarely | yes |
+| Opens the game's save files | no | yes |
+| Runs GameGuardian scripts | no | yes |
+| Mods inside the game, with their own menu | no | with Pro |
 
-Ferret checks this repo for new versions and tells you when one is out. New versions are also posted on
+## For developers and modders
+
+<img src="art/show/code.png" alt="Your code, inside the running app. A Lua script with a slider and a button, and below it what it logs">
+
+No rebuilding, no computer, no cable. Write a script on the phone, and a second later it runs inside the app.
+
+* **Lua injection with native and Java access.** Call the app's own functions, change what they get and what they give back, from its first
+  moment or in the middle of a run.
+* **Your own `.dex` and `.so`.** They go in the same way, on and off with one switch.
+* **A menu in three lines.** Give your mod switches, sliders and buttons, and Ferret draws them.
+* **Everything by name.** Classes, fields, methods and live objects while the app runs, and which code uses them.
+* **A disassembler with patches.** Read a function, change it, and keep the change for the next start.
+* **Pointers, groups, patterns.** Follow a value back to where it starts, so you find it again after a restart.
+
+## Free and Pro
+
+| | Free | Pro |
+|---|:---:|:---:|
+| Search, hold, undo, save files | yes | yes |
+| Names, memory view, patches | yes | yes |
+| Game speed | yes | yes |
+| Scripts and community | yes | yes |
+| The assistant, with your own key | yes | yes |
+| Mods with their own menu, inside the game | | yes |
+| Your Lua, `.dex` and `.so` in an app | | yes |
+| Clock speed, for games without a speed of their own | | yes |
+
+Free changes the numbers. Pro changes the game.
+
+One licence is for one phone and works without internet once it is added. Tap **Get Pro** in Ferret: the page shows your code and where to
+send it.
+
+## Install
+
+### Requirements
+
+| What | Which |
+|---|---|
+| Android | 8.0 or newer, arm64 |
+| Root | KernelSU, APatch, Magisk or another root app |
+| Zygisk | Only for the module. **Magisk:** built in, switch it on in its settings<br>**KernelSU and APatch:** the module [Zygisk Next](https://github.com/Dr-TSNG/ZygiskNext) or [ReZygisk](https://github.com/PerformanC/ReZygisk) |
+
+### As a Zygisk module (recommended)
+
+1. If Zygisk was off, switch it on and restart the phone once.
+2. Download `Ferret-x.y.z.zip` from the [latest release](../../releases/latest). Leave it zipped, the app is in it.
+3. Open the modules page of your root app, choose to install from storage and pick the zip.
+4. Restart the phone.
+5. Open Ferret, allow root and "display over other apps", and tap a game. It opens with the bubble on it.
+
+### Only the app
+
+Install `ferret-x.y.z.apk` from the [latest release](../../releases/latest). No module, no Zygisk, no restart. All of Ferret works. The module makes
+mods better: with it they are in the game before the game itself starts.
+
+### Update and remove
+
+Your root app tells you when a new version is out, and so does Ferret. To remove it, remove the module in your root app and uninstall Ferret. Your
+scripts and notes stay in `/sdcard/Ferret`.
+
+## What goes into your games
+
+Nothing, unless you say so. Search, names, speed, patches, save files and GameGuardian scripts work from outside. A mod goes in only after you
+allowed that app, and only when you open it with its mods from Ferret. Opened from the launcher, the game gets nothing.
+
+If the phone ever fails to start three times in a row, the module turns itself off.
+
+## Questions
+
+**Does it work in every game?** It works in offline games that keep their numbers on your phone. If a game keeps your coins on its server, the old
+number comes back, whatever tool you use.
+
+**Can I use it in online games?** No. Ferret is for offline single-player games and for apps you own or are authorized to analyze. Changes in
+online games affect other people, and a game with anti-cheat can ban you.
+
+**I have never done this. Is it hard?** If you can type a number, you can do the first one. Everything after that you can ask the assistant.
+
+**I have only the app. Can I add the module later?** Yes, install the zip over it. Your settings stay.
+
+**Something does not work.** In Ferret open Settings, Help, Make the report. Then open a [new issue](../../issues/new/choose) or write on
 [Telegram](https://t.me/FerretApp).
 
-## Features
+<br>
 
-<details>
-<summary><b>Search</b></summary>
+<p align="center"><b>What will you change first?</b><br>
+<a href="../../releases/latest">Download Ferret</a>, and if it got you your 999,999, leave a star. It helps others to find it.</p>
 
-- Exact, range (`a~b`, outside `a~~b`), group and ordered group search, unknown value (increased, decreased, changed,
-  unchanged, changed by N), repeated "unchanged" steps
-- Byte, Word, Dword, Qword, Float, Double, signed and unsigned; Auto (all types in one pass, each result keeps its type)
-- Shown values: `≈3600` and `3.6k` find the number behind a rounded label
-- XOR search (`100X8`, key at a distance; Type X), hex `BAADh`, reverse hex `BAADr`
-- Text and byte patterns: UTF-8, UTF-16LE, hex with `??` wildcards, mixed in one search; search and replace
-- Address mask ("ends with"), only within a range, only the first N, unaligned, big-endian
-- Pointer search plus pointer chains back to a module's `.data` / `.bss` (`libfoo.so+0x1a2b0 0x10 0x8`) that survive
-  a restart
-- Search nearby, memory ranges by class (Jh, Ch, Ca, Cd, Cb, PS, A, S, As, O, Xa, Xs), zygote pages skipped
-- Protected values: xor pairs, decode-on-read pairs, float and 64-bit variants
-- Large result sets handled without slowing down
+## Also by me
 
-</details>
-
-<details>
-<summary><b>Results and held values</b></summary>
-
-- Edit one or all, add instead of replace, fill (set all, add, count up), revert
-- Live values, hex and memory-order views, copy in any format, sort
-- Hold (freeze) values: normal, may increase, may decrease, in range; names; save and load lists in GG's file format
-- Undo for everything: every write remembers the old value, "Changed by Ferret" with restore and restore all
-- "What changed" between scans and a value history line
-
-</details>
-
-<details>
-<summary><b>Memory and code</b></summary>
-
-- Memory viewer: Dword, Float, Qword, Double with raw bytes, tap to edit, back and forward, go to pointer, filter
-- Names from the target's `.so` files (dynamic and static symbols, `.plt` stubs, C++ demangled): `lib.so!function+0x10`
-- ARM64, ARM and Thumb disassembly and assembly, opcode search, branch arrows that follow `B` / `BL` / `CBZ`
-- "Always return N": make a function return a number in one step, undoable
-- Saved patches kept by library, symbol and offset, switched on again with one tap after a restart
-- Code that has not run yet is read from its file instead of showing `??`
-- Dump a region, copy memory, region log, calculator (dec, hex, float, double), offset calculator
-
-</details>
-
-<details>
-<summary><b>Runtimes by name</b></summary>
-
-- Java / Kotlin (ART): the class and field behind any heap address, traced back to the app's own field; method
-  patching from the compiled odex, kept by method name across restarts and recompiles
-- Unity IL2CPP: classes, fields, methods, dictionaries and live objects by name (metadata 29 to 31, 38, 39),
-  scrambled types decoded
-- Unreal Engine 5: properties of live objects by name
-- Godot 4: script variables by name
-- Mono / .NET for Android (MonoGame, Xamarin): classes, statics and live objects by name
-- Save files: shared_prefs and Unity PlayerPrefs editor
-
-</details>
-
-<details>
-<summary><b>Time</b></summary>
-
-- App speed without code in the target: Unity, Unreal, Godot 4, MonoGame, and apps with a named speed setter
-- Speed keys on the floating bubble, time jump, Unity unrandomizer
-
-</details>
-
-<details>
-<summary><b>Scripts</b></summary>
-
-- GameGuardian Lua scripts: the whole `gg.*` API of GG 101.1 and `bit32`
-- Record steps into a script, log script calls
-
-</details>
-
-<details>
-<summary><b>AI assistant (your own key)</b></summary>
-
-- OpenAI-compatible providers, Anthropic and Gemini; the key stays in the Android Keystore and requests go straight to
-  the provider
-- Drives the engine itself: searches, edits, scripts, screenshots, taps, waits for a value to change, web search
-- Notes per app, saved chats, voice input, cost meter, undo of everything it changed, a report file when Ferret
-  hits a limit
-
-</details>
-
-<details>
-<summary><b>App</b></summary>
-
-- Small floating bubble over any app, full control in the panel, the app behind stays touchable
-- Themes (including pure black), English and Persian (right to left), menu size, opacity, hot key, built-in keypad
-- Pause the target while you work, kill and restart it, its log
-- Update check from this repo's releases
-
-</details>
-
-## Requirements
-
-| | |
-|---|---|
-| Android | 8.0 or newer |
-| CPU | arm64 |
-| Root | any root manager |
-
-## Use
-
-Ferret is for apps you own or are authorized to analyze, and offline single-user software. Do not use it on online,
-multiplayer or competitive apps: changes there affect other people.
-
-## Reporting a problem
-
-When Ferret's AI hits something Ferret cannot do (a runtime version it does not read, a command that fails on an
-app), it saves a report in `/sdcard/Ferret/reports/`. Open a [new issue](../../issues/new/choose), pick "Limit or bug
-report" and paste the file. It holds the device, Android, Ferret and app versions and nothing personal.
+<table>
+<tr>
+<td width="50%" align="center" valign="top"><a href="https://github.com/AlirezaParsi/COPG"><img src="art/more/copg.png" alt="COPG"></a><br>
+<b><a href="https://github.com/AlirezaParsi/COPG">COPG</a></b><br>
+Your games see a flagship phone and open the high FPS and HD graphics they keep for it. For each app its own device, CPU and more.</td>
+<td width="50%" align="center" valign="top"><a href="https://github.com/AlirezaParsi/NextBoard"><img src="art/more/nextboard.png" alt="NextBoard"></a><br>
+<b><a href="https://github.com/AlirezaParsi/NextBoard">NextBoard</a></b><br>
+More keyboard for your Gboard: an endless clipboard, PC keys, 58 fonts, every symbol and a scanner. Free and open source.</td>
+</tr>
+</table>
 
 ---
 
-<p align="center">This repo holds releases and issue reports. The source is not public.</p>
+<p align="center"><sub>This repo holds releases and issue reports, the source is not public. The game in the pictures is made up, Ferret's panel is drawn after the
+real one.</sub></p>
