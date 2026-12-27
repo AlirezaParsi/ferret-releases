@@ -1,0 +1,22 @@
+schemaVersion: 1
+id: ferret
+name: Ferret
+summary: "Memory scanner and code injection tool. 999,999 coins, gems and levels in your games, full health, game speed, save files and GameGuardian scripts. For developers: Lua injection with native and Java access, your own .dex and .so, class names, disassembler and patches."
+description: README.md
+license: Proprietary
+homepage: https://ferret.copg.my
+support: https://t.me/FerretApp
+icon: art/logo.png
+tags:
+  - memory-scanner
+  - code-injection
+  - gaming
+  - modding
+  - lua
+  - zygisk
+compatibility:
+  androidMinApi: 26
+  architectures:
+    - arm64-v8a
+release:
+  assetPattern: "Ferret-*.zip"

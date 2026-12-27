@@ -19,7 +19,7 @@
 <p align="center">
   <a href="../../releases/latest"><b>Download</b></a> &nbsp;·&nbsp;
   <a href="#install"><b>Install</b></a> &nbsp;·&nbsp;
-  <a href="../../releases"><b>What is new</b></a> &nbsp;·&nbsp;
+  <a href="changelog.md"><b>What is new</b></a> &nbsp;·&nbsp;
   <a href="https://ferret.copg.my/community"><b>Community</b></a> &nbsp;·&nbsp;
   <a href="https://t.me/FerretApp"><b>Telegram</b></a>
 </p>
